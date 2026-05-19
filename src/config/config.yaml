@@ -1,0 +1,55 @@
+paths:
+  guided_diff: models
+  functions_inv: functions_inv
+  functions_res: functions_res
+  results: results
+  utils: utils
+  dataset: dataset
+  Figs: Figs
+
+
+
+
+
+model_setup:
+  {
+    "attention_resolutions": "32,16,8",  # String, as per README
+    "class_cond": False,  # Unconditional model
+    "diffusion_steps": 1000,
+    "image_size": 256,
+    "learn_sigma": True,  # True as per README (though output channels adjust accordingly)
+    "noise_schedule": "linear",
+    "num_channels": 256,
+    "num_head_channels": 64,
+    "num_res_blocks": 2,
+    "resblock_updown": True,
+    "use_fp16": False,  # Enable FP16 as suggested
+    "use_scale_shift_norm": True,
+    # Additional defaults for compatibility
+    #"channel_mult": (1, 1, 2, 2, 4, 4),  # Inferred from checkpoint structure
+    "dropout": 0.0,
+    "timestep_respacing": "",
+    "rescale_timesteps": True,
+  }
+
+model_setup_cc:
+  {
+    "image_size": 256,
+    "num_channels": 256,
+    "num_res_blocks": 2,
+    "learn_sigma": True,
+    "class_cond": True,
+    "use_checkpoint": False,
+    "attention_resolutions": "32,16,8",
+    "num_heads": 4,
+    "num_head_channels": 64,
+    "num_heads_upsample": -1,
+    "use_scale_shift_norm": True,
+    "dropout": 0.0,
+    "resblock_updown": True,
+    "use_fp16": False,
+    "use_new_attention_order": False,
+    "diffusion_steps": 1000,  # Default in OpenAI's implementation
+    noise_schedule : "linear",
+    timestep_respacing: ""
+  } 
